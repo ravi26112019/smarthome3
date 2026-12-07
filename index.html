@@ -1,461 +1,414 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#FCF6ED">
-
-<title>Modern Home | Smart Home. Smart Life.</title>
-
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html, body {
-  width: 100%;
-  min-height: 100%;
-}
-
-body {
-  font-family: -apple-system, BlinkMacSystemFont,
-  "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background: #FCF6ED;
-  color: #101010;
-  min-height: 100vh;
-  min-height: 100svh;
-  overflow: hidden;
-}
-
-.page {
-  position: relative;
-  width: 100%;
-  max-width: 480px;
-  min-height: 100vh;
-  min-height: 100svh;
-  margin: auto;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-/* TOP BAR */
-
-.topbar {
-  position: absolute;
-  top: 28px;
-  left: 24px;
-  right: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.brand-mini {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  color: #101010;
-  font-size: 14px;
-  font-weight: 750;
-  letter-spacing: 2px;
-}
-
-.brand-dot {
-  width: 11px;
-  height: 11px;
-  flex-shrink: 0;
-  background: #AD8B44;
-  border-radius: 50%;
-}
-
-/* SHARE */
-
-.share {
-  width: 46px;
-  height: 46px;
-  border: 1.5px solid #AD8B44;
-  border-radius: 50%;
-  background: transparent;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  color: #101010;
-  transition: transform .15s ease;
-}
-
-.share:active {
-  transform: scale(.94);
-}
-
-.share svg {
-  width: 22px;
-  height: 22px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* MAIN CONTENT */
-
-.content {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-/* HOUSE LOGO */
-
-.house-logo {
-  width: 150px;
-  height: 125px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 24px;
-}
-
-.house-logo svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.house-roof {
-  fill: none;
-  stroke: #101010;
-  stroke-width: 2.4;
-  stroke-linecap: square;
-  stroke-linejoin: miter;
-}
-
-.house-window {
-  fill: #AD8B44;
-}
-
-.house-base {
-  fill: none;
-  stroke: #AD8B44;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
-
-/* BRAND NAME */
-
-h1 {
-  font-size: clamp(33px, 9vw, 43px);
-  font-weight: 800;
-  letter-spacing: -1.4px;
-  line-height: 1.15;
-  color: #101010;
-  white-space: nowrap;
-}
-
-.tagline {
-  margin-top: 13px;
-  font-size: clamp(18px, 5vw, 22px);
-  font-weight: 400;
-  color: #101010;
-  letter-spacing: .1px;
-}
-
-/* DIVIDER */
-
-.divider {
-  width: 48px;
-  height: 3px;
-  border-radius: 5px;
-  background: #AD8B44;
-  margin: 34px 0;
-}
-
-/* DESCRIPTION */
-
-.description {
-  max-width: 350px;
-  font-size: 15px;
-  line-height: 1.85;
-  color: #202020;
-  margin-bottom: 38px;
-}
-
-/* SHOP BUTTON */
-
-.shop-btn {
-  width: 100%;
-  min-height: 65px;
-  padding: 0 20px;
-  border-radius: 50px;
-  background: #AD8B44;
-  color: #FFFFFF;
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  transition: transform .15s ease;
-}
-
-.shop-btn:active {
-  transform: scale(.98);
-}
-
-.shop-icon {
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-}
-
-.shop-icon svg {
-  width: 27px;
-  height: 27px;
-  stroke: #FFFFFF;
-  fill: none;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.shop-separator {
-  width: 1.5px;
-  height: 34px;
-  flex-shrink: 0;
-  background: rgba(255,255,255,.75);
-  margin: 0 17px;
-}
-
-.shop-label {
-  flex: 1;
-  text-align: left;
-  font-size: 19px;
-  font-weight: 750;
-  white-space: nowrap;
-  letter-spacing: -.4px;
-}
-
-.arrow {
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  font-size: 29px;
-  color: #FFFFFF;
-  font-weight: 400;
-}
-
-/* FOOTER */
-
-.bottom {
-  position: absolute;
-  bottom: 30px;
-  left: 20px;
-  right: 20px;
-  text-align: center;
-}
-
-.footer-decoration {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-  margin-bottom: 23px;
-}
-
-.footer-line {
-  width: 65px;
-  height: 1.5px;
-  background: #AD8B44;
-}
-
-.footer-mark {
-  width: 20px;
-  height: 20px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: repeat(2, 1fr);
-  gap: 3px;
-}
-
-.footer-mark span {
-  background: #AD8B44;
-  border-radius: 1px;
-}
-
-.bottom p {
-  color: #101010;
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: 2px;
-  white-space: nowrap;
-}
-
-/* TOAST */
-
-.toast {
-  position: fixed;
-  bottom: 75px;
-  left: 50%;
-  transform: translate(-50%, 12px);
-  background: #101010;
-  color: #FFFFFF;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 12px 20px;
-  border-radius: 30px;
-  opacity: 0;
-  pointer-events: none;
-  transition: .2s;
-  white-space: nowrap;
-}
-
-.toast.show {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
-/* ACCESSIBILITY */
-
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid #AD8B44;
-  outline-offset: 4px;
-}
-
-/* SHORT SCREENS */
-
-@media (max-height: 700px) {
-
-  .house-logo {
-    width: 110px;
-    height: 90px;
-    margin-bottom: 15px;
-  }
-
-  .tagline {
-    margin-top: 8px;
-  }
-
-  .divider {
-    margin: 19px 0;
-  }
-
-  .description {
-    margin-bottom: 20px;
-  }
-
-  .shop-btn {
-    min-height: 56px;
-  }
-
-  .bottom {
-    bottom: 12px;
-  }
-
-  .footer-decoration {
-    margin-bottom: 12px;
-  }
-}
-
-@media (max-width: 350px) {
-
-  .brand-mini {
-    font-size: 12px;
-    letter-spacing: 1.5px;
-  }
-
-  .shop-btn {
-    padding: 0 12px;
-  }
-
-  .shop-separator {
-    margin: 0 10px;
-  }
-
-  .shop-label {
-    font-size: 17px;
-  }
-
-  .bottom p {
-    font-size: 9px;
-    letter-spacing: 1.3px;
-  }
-
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FCF6ED">
+
+  <title>Modern Home</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #FCF6ED;
+      color: #020201;
+      overflow: hidden;
+    }
+
+    .page {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      height: 100svh;
+      margin: auto;
+      overflow: hidden;
+    }
+
+    /* HEADER */
+
+    .topbar {
+      position: absolute;
+      top: 3%;
+      left: 6.4%;
+      right: 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: 1.9px;
+      white-space: nowrap;
+      color: #020201;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #AD8B44;
+    }
+
+    .share {
+      width: 39px;
+      height: 39px;
+      border: 1.4px solid #AD8B44;
+      border-radius: 50%;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      color: #020201;
+      cursor: pointer;
+    }
+
+    .share svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .share:active {
+      transform: scale(.95);
+    }
+
+    /* EXACT HOUSE LOGO */
+
+    .house-logo {
+      position: absolute;
+      width: 40%;
+      height: auto;
+      top: 19.9%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: block;
+    }
+
+    .house-logo svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* TITLE */
+
+    h1 {
+      position: absolute;
+      top: 37.2%;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: #020201;
+      font-size: clamp(30px, 9.5vw, 39px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1.1px;
+      white-space: nowrap;
+    }
+
+    .tagline {
+      position: absolute;
+      top: 44.1%;
+      width: 100%;
+      text-align: center;
+      font-size: clamp(19px, 5.5vw, 22px);
+      line-height: 1.3;
+      font-weight: 400;
+      letter-spacing: .1px;
+      color: #020201;
+    }
+
+    /* DIVIDER */
+
+    .divider {
+      position: absolute;
+      top: 51.7%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 3px;
+      background: #AD8B44;
+      border-radius: 5px;
+    }
+
+    /* DESCRIPTION */
+
+    .description {
+      position: absolute;
+      top: 56.7%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 84%;
+      text-align: center;
+      font-size: 17px;
+      line-height: 1.45;
+      font-weight: 400;
+      color: #151515;
+    }
+
+    /* SHOP BUTTON */
+
+    .shop-btn {
+      position: absolute;
+      top: 69.2%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 86.3%;
+      height: 9.2%;
+      min-height: 55px;
+      max-height: 78px;
+      padding: 0 22px;
+      border-radius: 100px;
+      background: #AD8B44;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      transition: transform .15s ease;
+    }
+
+    .shop-btn:active {
+      transform: translateX(-50%) scale(.98);
+    }
+
+    .shop-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .shop-icon svg {
+      width: 30px;
+      height: 30px;
+      stroke: #FFFFFF;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .shop-separator {
+      height: 32px;
+      width: 1.5px;
+      flex-shrink: 0;
+      margin: 0 16px;
+      background: rgba(255, 255, 255, .85);
+    }
+
+    .shop-label {
+      flex: 1;
+      text-align: left;
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: -.45px;
+      white-space: nowrap;
+    }
+
+    .arrow {
+      flex-shrink: 0;
+      width: 27px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      font-size: 29px;
+      line-height: 1;
+      font-weight: 400;
+      color: #FFFFFF;
+    }
+
+    /* FOOTER */
+
+    .bottom {
+      position: absolute;
+      left: 0;
+      bottom: 5.5%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-decoration {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      height: 19px;
+      margin-bottom: 12px;
+    }
+
+    .footer-line {
+      width: 62px;
+      height: 1.5px;
+      background: #AD8B44;
+    }
+
+    .footer-mark {
+      width: 17px;
+      height: 17px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 3px;
+    }
+
+    .footer-mark span {
+      background: #AD8B44;
+      border-radius: 1px;
+    }
+
+    .bottom p {
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 2px;
+      color: #020201;
+      white-space: nowrap;
+      line-height: 15px;
+    }
+
+    /* TOAST */
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translate(-50%, 12px);
+      background: #020201;
+      color: white;
+      font-size: 13px;
+      padding: 11px 19px;
+      border-radius: 30px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* SMALL SCREENS */
+
+    @media (max-width: 360px) {
+      .brand-mini {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+      }
+
+      .shop-btn {
+        padding: 0 14px;
+      }
+
+      .shop-separator {
+        margin: 0 11px;
+      }
+
+      .shop-label {
+        font-size: 17px;
+      }
+
+      .bottom p {
+        font-size: 9px;
+        letter-spacing: 1.3px;
+      }
+    }
+
+    @media (max-height: 650px) {
+      .house-logo {
+        width: 29%;
+      }
+
+      h1 {
+        font-size: clamp(27px, 8.5vw, 34px);
+      }
+
+      .description {
+        font-size: 15px;
+      }
+
+      .shop-btn {
+        height: 9%;
+      }
+
+      .bottom {
+        bottom: 3%;
+      }
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid #AD8B44;
+      outline-offset: 4px;
+    }
+  </style>
 </head>
 
 <body>
 
-<main class="page">
+  <main class="page">
 
-  <!-- TOP BAR -->
+    <!-- HEADER -->
 
-  <header class="topbar">
+    <header class="topbar">
 
-    <div class="brand-mini">
-      <span class="brand-dot"></span>
-      MODERN HOME
-    </div>
+      <div class="brand-mini">
+        <span class="brand-dot"></span>
+        MODERN HOME
+      </div>
 
-    <button class="share" id="shareBtn"
-      type="button" aria-label="Share">
+      <button class="share" id="shareBtn" type="button" aria-label="Share">
 
-      <svg viewBox="0 0 24 24">
-        <path d="M12 16V3"/>
-        <path d="m7 8 5-5 5 5"/>
-        <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>
-      </svg>
+        <svg viewBox="0 0 24 24">
+          <path d="M12 16V3" />
+          <path d="m7 8 5-5 5 5" />
+          <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+        </svg>
 
-    </button>
+      </button>
 
-  </header>
+    </header>
 
 
-  <!-- MAIN CONTENT -->
-
-  <section class="content">
-
-    <!-- HOUSE LOGO -->
+    <!-- ORIGINAL HOUSE SVG -->
 
     <div class="house-logo">
 
-      <svg viewBox="0 0 100 85">
+      <svg viewBox="0 0 350 296">
 
-        <!-- Roof and House -->
+        <path fill="#020201" fill-rule="evenodd"
+          d="M170.53 32.94L171.19 32.87L171.81 33.12L176.31 37.39L181.94 42.10L192.33 51.81L198.81 57.07L212.56 69.59L216.94 73.12L224.69 80.27L235.69 89.90L236.19 90.17L236.89 90.06L237.20 89.31L237.42 65.81L237.51 65.19L237.82 64.69L238.81 64.36L248.56 64.31L265.19 64.31L266.44 64.60L266.71 65.06L266.83 65.94L266.84 110.56L266.88 116.19L267.09 117.06L267.65 117.81L275.01 124.69L286.81 134.95L292.94 140.71L299.69 146.41L310.33 156.44L310.14 157.06L309.44 157.30L289.44 157.29L288.31 156.62L282.38 151.31L278.19 147.93L274.06 143.93L273.06 143.37L272.44 143.62L272.20 144.56L272.09 237.81L271.81 238.62L271.19 238.87L269.81 238.40L267.19 238.02L264.69 237.36L262.06 237.05L258.06 235.89L257.72 235.44L257.61 234.69L257.61 130.81L257.40 129.81L256.69 128.81L254.44 126.65L245.21 118.69L236.22 110.44L229.08 104.56L220.44 96.52L209.56 87.26L202.24 80.44L190.06 70.06L185.11 65.31L183.06 63.72L175.31 56.63L171.69 53.68L170.94 53.29L170.32 53.44L167.59 55.56L160.81 61.73L156.44 65.30L150.19 71.00L147.50 73.19L143.69 76.76L136.90 82.44L131.94 87.12L118.80 98.44L115.69 101.42L108.81 107.31L93.84 120.81L85.55 127.94L84.43 129.19L84.15 130.44L84.06 237.19L83.89 237.94L83.31 238.57L82.19 239.04L80.15 239.44L78.06 240.18L72.69 241.60L70.81 242.31L69.94 242.07L69.54 241.19L69.37 170.44L69.60 144.69L69.44 143.92L68.81 143.55L67.81 143.92L54.06 156.29L52.69 157.17L51.56 157.33L43.69 157.44L33.94 157.18L32.44 157.30L31.79 157.19L31.40 156.81L31.40 156.44L31.69 156.06L37.88 150.56L42.31 146.33L51.18 138.56L56.59 133.56L62.44 128.63L66.13 125.06L71.94 120.16L76.06 116.18L80.44 112.61L95.19 99.12L97.47 97.44L112.13 84.06L116.69 80.35L123.13 74.19L125.32 72.56L140.19 59.14L146.92 53.44L156.06 45.16Z" />
 
-        <path class="house-roof"
-          d="M8 43 L50 7 L92 43
-             M17 36 V77
-             H83 V36
-             M68 20 V10 H78 V28"/>
-
-        <!-- Windows -->
-
-        <rect class="house-window"
-          x="40" y="36" width="9" height="9"/>
-
-        <rect class="house-window"
-          x="53" y="36" width="9" height="9"/>
-
-        <rect class="house-window"
-          x="40" y="49" width="9" height="9"/>
-
-        <rect class="house-window"
-          x="53" y="49" width="9" height="9"/>
-
-        <!-- Gold Base Curve -->
-
-        <path class="house-base"
-          d="M5 80 Q50 66 95 80"/>
+        <path fill="#a98d51" fill-rule="evenodd"
+          d="M144.43 136.44L163.81 136.49L164.94 136.81L165.69 137.56L166.05 138.94L165.95 162.56L165.35 163.69L164.44 164.27L159.81 164.43L140.06 164.51L139.06 164.25L138.23 163.44L137.96 162.31L137.89 154.69L138.09 138.44L138.56 137.43L139.56 136.67ZM177.93 136.56L201.94 136.48L202.69 136.61L203.33 137.06L203.75 137.81L203.90 138.81L203.94 162.31L203.76 163.06L203.27 163.81L202.69 164.21L201.94 164.37L178.44 164.48L177.31 164.31L176.56 163.81L176.11 163.06L175.92 162.06L175.75 152.56L175.87 139.06L176.05 138.06L176.47 137.31L177.19 136.76ZM144.78 174.06L163.19 174.02L164.67 174.44L165.65 175.44L165.97 176.94L166.00 200.31L165.38 201.44L164.31 202.06L159.44 202.09L140.31 202.21L139.19 201.96L138.28 201.06L138.02 199.94L137.97 192.69L138.13 175.94L138.69 174.95L139.69 174.31ZM182.56 174.06L201.31 174.14L202.69 174.49L203.56 175.44L203.81 176.56L203.90 184.44L203.78 200.56L203.23 201.56L202.31 202.09L197.19 202.24L178.31 202.26L177.06 201.91L176.19 200.93L175.85 199.44L175.77 193.56L176.05 175.81L176.60 174.81L177.56 174.25ZM178.26 237.06L184.81 237.08L197.94 237.60L204.81 237.93L214.31 238.71L233.56 240.96L252.56 244.12L262.31 246.13L275.81 249.46L298.06 255.90L304.19 258.03L322.02 264.94L323.12 265.56L323.69 266.32L323.06 266.42L320.56 266.18L311.94 264.46L300.69 262.84L291.76 261.31L270.06 258.33L249.56 256.17L232.69 254.79L218.94 254.08L201.44 253.47L175.19 253.40L155.69 254.03L139.44 254.84L124.56 255.97L105.19 257.99L88.19 260.03L66.56 263.14L53.69 265.30L35.69 268.62L17.42 272.69L16.11 272.69L15.93 272.44L16.15 272.19L17.81 271.18L24.81 267.93L41.42 261.31L50.19 258.13L70.44 251.79L83.31 248.46L92.69 246.30L109.69 242.98L123.44 240.92L140.06 238.97L155.19 237.79Z" />
 
       </svg>
 
@@ -478,23 +431,21 @@ button:focus-visible {
 
     <p class="description">
       Discover smart finds and everyday
+      <br>
       essentials that make your life easier.
     </p>
 
 
     <!-- SHOP BUTTON -->
 
-    <a class="shop-btn"
-       href="https://YOUR-STORE-LINK.com"
-       target="_blank"
-       rel="noopener noreferrer">
+    <a class="shop-btn" href="https://easygadgetx.com/?ref=ram" target="_blank" rel="noopener noreferrer">
 
       <span class="shop-icon">
 
         <svg viewBox="0 0 24 24">
-          <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6"/>
-          <circle cx="10" cy="21" r="1"/>
-          <circle cx="18" cy="21" r="1"/>
+          <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6" />
+          <circle cx="10" cy="21" r="1" />
+          <circle cx="18" cy="21" r="1" />
         </svg>
 
       </span>
@@ -509,100 +460,92 @@ button:focus-visible {
 
     </a>
 
-  </section>
+
+    <!-- FOOTER -->
+
+    <footer class="bottom">
+
+      <div class="footer-decoration">
+
+        <span class="footer-line"></span>
+
+        <span class="footer-mark">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+
+        <span class="footer-line"></span>
+
+      </div>
+
+      <p>MADE FOR BETTER EVERYDAY LIVING</p>
+
+    </footer>
+
+  </main>
 
 
-  <!-- FOOTER -->
+  <!-- TOAST -->
 
-  <footer class="bottom">
-
-    <div class="footer-decoration">
-
-      <span class="footer-line"></span>
-
-      <span class="footer-mark">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-
-      <span class="footer-line"></span>
-
-    </div>
-
-    <p>MADE FOR BETTER EVERYDAY LIVING</p>
-
-  </footer>
-
-</main>
+  <div class="toast" id="toast">
+    Link copied successfully!
+  </div>
 
 
-<!-- TOAST -->
+  <!-- SHARE FUNCTION -->
 
-<div class="toast" id="toast">
-  Link copied successfully!
-</div>
+  <script>
 
+    const shareBtn = document.getElementById("shareBtn");
+    const toast = document.getElementById("toast");
 
-<!-- SHARE FUNCTION -->
+    let toastTimer;
 
-<script>
+    function showToast() {
+      toast.classList.add("show");
 
-const shareBtn = document.getElementById("shareBtn");
-const toast = document.getElementById("toast");
+      clearTimeout(toastTimer);
 
-let toastTimer;
-
-function showToast() {
-
-  toast.classList.add("show");
-
-  clearTimeout(toastTimer);
-
-  toastTimer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2000);
-
-}
-
-shareBtn.addEventListener("click", async () => {
-
-  const data = {
-    title: "Modern Home",
-    text: "Smart Home. Smart Life.",
-    url: window.location.href
-  };
-
-  try {
-
-    if (navigator.share) {
-
-      await navigator.share(data);
-
-    } else if (navigator.clipboard) {
-
-      await navigator.clipboard.writeText(window.location.href);
-
-      showToast();
-
-    } else {
-
-      window.prompt("Copy this link:", window.location.href);
-
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2000);
     }
 
-  } catch (error) {
+    shareBtn.addEventListener("click", async () => {
 
-    if (error.name !== "AbortError") {
-      console.error(error);
-    }
+      const data = {
+        title: "Modern Home",
+        text: "Smart Home. Smart Life.",
+        url: window.location.href
+      };
 
-  }
+      try {
 
-});
+        if (navigator.share) {
+          await navigator.share(data);
 
-</script>
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast();
+
+        } else {
+          window.prompt("Copy this link:", window.location.href);
+        }
+
+      } catch (error) {
+
+        if (error.name !== "AbortError") {
+          console.error(error);
+        }
+
+      }
+
+    });
+
+  </script>
 
 </body>
+
 </html>
