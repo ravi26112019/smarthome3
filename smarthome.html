@@ -1,0 +1,608 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FCF6ED">
+
+<title>Modern Home | Smart Home. Smart Life.</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont,
+  "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #FCF6ED;
+  color: #101010;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.page {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* TOP BAR */
+
+.topbar {
+  position: absolute;
+  top: 28px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-mini {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #101010;
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: 2px;
+}
+
+.brand-dot {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  background: #AD8B44;
+  border-radius: 50%;
+}
+
+/* SHARE */
+
+.share {
+  width: 46px;
+  height: 46px;
+  border: 1.5px solid #AD8B44;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: #101010;
+  transition: transform .15s ease;
+}
+
+.share:active {
+  transform: scale(.94);
+}
+
+.share svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* MAIN CONTENT */
+
+.content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* HOUSE LOGO */
+
+.house-logo {
+  width: 150px;
+  height: 125px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 24px;
+}
+
+.house-logo svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.house-roof {
+  fill: none;
+  stroke: #101010;
+  stroke-width: 2.4;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.house-window {
+  fill: #AD8B44;
+}
+
+.house-base {
+  fill: none;
+  stroke: #AD8B44;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* BRAND NAME */
+
+h1 {
+  font-size: clamp(33px, 9vw, 43px);
+  font-weight: 800;
+  letter-spacing: -1.4px;
+  line-height: 1.15;
+  color: #101010;
+  white-space: nowrap;
+}
+
+.tagline {
+  margin-top: 13px;
+  font-size: clamp(18px, 5vw, 22px);
+  font-weight: 400;
+  color: #101010;
+  letter-spacing: .1px;
+}
+
+/* DIVIDER */
+
+.divider {
+  width: 48px;
+  height: 3px;
+  border-radius: 5px;
+  background: #AD8B44;
+  margin: 34px 0;
+}
+
+/* DESCRIPTION */
+
+.description {
+  max-width: 350px;
+  font-size: 15px;
+  line-height: 1.85;
+  color: #202020;
+  margin-bottom: 38px;
+}
+
+/* SHOP BUTTON */
+
+.shop-btn {
+  width: 100%;
+  min-height: 65px;
+  padding: 0 20px;
+  border-radius: 50px;
+  background: #AD8B44;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: transform .15s ease;
+}
+
+.shop-btn:active {
+  transform: scale(.98);
+}
+
+.shop-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.shop-icon svg {
+  width: 27px;
+  height: 27px;
+  stroke: #FFFFFF;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.shop-separator {
+  width: 1.5px;
+  height: 34px;
+  flex-shrink: 0;
+  background: rgba(255,255,255,.75);
+  margin: 0 17px;
+}
+
+.shop-label {
+  flex: 1;
+  text-align: left;
+  font-size: 19px;
+  font-weight: 750;
+  white-space: nowrap;
+  letter-spacing: -.4px;
+}
+
+.arrow {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 29px;
+  color: #FFFFFF;
+  font-weight: 400;
+}
+
+/* FOOTER */
+
+.bottom {
+  position: absolute;
+  bottom: 30px;
+  left: 20px;
+  right: 20px;
+  text-align: center;
+}
+
+.footer-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-bottom: 23px;
+}
+
+.footer-line {
+  width: 65px;
+  height: 1.5px;
+  background: #AD8B44;
+}
+
+.footer-mark {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 3px;
+}
+
+.footer-mark span {
+  background: #AD8B44;
+  border-radius: 1px;
+}
+
+.bottom p {
+  color: #101010;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* TOAST */
+
+.toast {
+  position: fixed;
+  bottom: 75px;
+  left: 50%;
+  transform: translate(-50%, 12px);
+  background: #101010;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 30px;
+  opacity: 0;
+  pointer-events: none;
+  transition: .2s;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #AD8B44;
+  outline-offset: 4px;
+}
+
+/* SHORT SCREENS */
+
+@media (max-height: 700px) {
+
+  .house-logo {
+    width: 110px;
+    height: 90px;
+    margin-bottom: 15px;
+  }
+
+  .tagline {
+    margin-top: 8px;
+  }
+
+  .divider {
+    margin: 19px 0;
+  }
+
+  .description {
+    margin-bottom: 20px;
+  }
+
+  .shop-btn {
+    min-height: 56px;
+  }
+
+  .bottom {
+    bottom: 12px;
+  }
+
+  .footer-decoration {
+    margin-bottom: 12px;
+  }
+}
+
+@media (max-width: 350px) {
+
+  .brand-mini {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+  }
+
+  .shop-btn {
+    padding: 0 12px;
+  }
+
+  .shop-separator {
+    margin: 0 10px;
+  }
+
+  .shop-label {
+    font-size: 17px;
+  }
+
+  .bottom p {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+  <!-- TOP BAR -->
+
+  <header class="topbar">
+
+    <div class="brand-mini">
+      <span class="brand-dot"></span>
+      MODERN HOME
+    </div>
+
+    <button class="share" id="shareBtn"
+      type="button" aria-label="Share">
+
+      <svg viewBox="0 0 24 24">
+        <path d="M12 16V3"/>
+        <path d="m7 8 5-5 5 5"/>
+        <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>
+      </svg>
+
+    </button>
+
+  </header>
+
+
+  <!-- MAIN CONTENT -->
+
+  <section class="content">
+
+    <!-- HOUSE LOGO -->
+
+    <div class="house-logo">
+
+      <svg viewBox="0 0 100 85">
+
+        <!-- Roof and House -->
+
+        <path class="house-roof"
+          d="M8 43 L50 7 L92 43
+             M17 36 V77
+             H83 V36
+             M68 20 V10 H78 V28"/>
+
+        <!-- Windows -->
+
+        <rect class="house-window"
+          x="40" y="36" width="9" height="9"/>
+
+        <rect class="house-window"
+          x="53" y="36" width="9" height="9"/>
+
+        <rect class="house-window"
+          x="40" y="49" width="9" height="9"/>
+
+        <rect class="house-window"
+          x="53" y="49" width="9" height="9"/>
+
+        <!-- Gold Base Curve -->
+
+        <path class="house-base"
+          d="M5 80 Q50 66 95 80"/>
+
+      </svg>
+
+    </div>
+
+
+    <!-- BRAND NAME -->
+
+    <h1>MODERN HOME</h1>
+
+    <p class="tagline">
+      Smart Home. Smart Life.
+    </p>
+
+
+    <div class="divider"></div>
+
+
+    <!-- DESCRIPTION -->
+
+    <p class="description">
+      Discover smart finds and everyday
+      essentials that make your life easier.
+    </p>
+
+
+    <!-- SHOP BUTTON -->
+
+    <a class="shop-btn"
+       href="https://YOUR-STORE-LINK.com"
+       target="_blank"
+       rel="noopener noreferrer">
+
+      <span class="shop-icon">
+
+        <svg viewBox="0 0 24 24">
+          <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6"/>
+          <circle cx="10" cy="21" r="1"/>
+          <circle cx="18" cy="21" r="1"/>
+        </svg>
+
+      </span>
+
+      <span class="shop-separator"></span>
+
+      <span class="shop-label">
+        Shop Worldwide
+      </span>
+
+      <span class="arrow">→</span>
+
+    </a>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer class="bottom">
+
+    <div class="footer-decoration">
+
+      <span class="footer-line"></span>
+
+      <span class="footer-mark">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+
+      <span class="footer-line"></span>
+
+    </div>
+
+    <p>MADE FOR BETTER EVERYDAY LIVING</p>
+
+  </footer>
+
+</main>
+
+
+<!-- TOAST -->
+
+<div class="toast" id="toast">
+  Link copied successfully!
+</div>
+
+
+<!-- SHARE FUNCTION -->
+
+<script>
+
+const shareBtn = document.getElementById("shareBtn");
+const toast = document.getElementById("toast");
+
+let toastTimer;
+
+function showToast() {
+
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2000);
+
+}
+
+shareBtn.addEventListener("click", async () => {
+
+  const data = {
+    title: "Modern Home",
+    text: "Smart Home. Smart Life.",
+    url: window.location.href
+  };
+
+  try {
+
+    if (navigator.share) {
+
+      await navigator.share(data);
+
+    } else if (navigator.clipboard) {
+
+      await navigator.clipboard.writeText(window.location.href);
+
+      showToast();
+
+    } else {
+
+      window.prompt("Copy this link:", window.location.href);
+
+    }
+
+  } catch (error) {
+
+    if (error.name !== "AbortError") {
+      console.error(error);
+    }
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
